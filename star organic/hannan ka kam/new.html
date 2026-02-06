@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Organic Farm</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+body{font-family:Poppins,sans-serif;background:#f0f8f2;}
+.navbar{background:white;box-shadow:0 5px 20px rgba(0,0,0,0.1);}
+.navbar-brand{color:#27ae60;font-weight:bold;font-size:1.6rem;}
+.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)), url('https://images.unsplash.com/photo-1605000797499-95a51c5269ae'); background-size:cover; padding:120px 0; color:white;text-align:center;}
+.section-title{color:#27ae60;font-weight:bold;margin-bottom:30px;}
+.product-card{
+  border-radius:20px; 
+  background:rgba(255,255,255,0.7); 
+  backdrop-filter:blur(10px); 
+  overflow:hidden; 
+  transition:0.4s; 
+  position:relative;
+}
+.product-card:hover{transform:translateY(-10px) scale(1.02); box-shadow:0 18px 40px rgba(0,0,0,0.25);}
+.product-card img{height:200px;width:100%;object-fit:cover; transition:0.4s;}
+.product-card:hover img{transform:scale(1.1);}
+.btn-custom{background:#27ae60;color:white;border-radius:25px;}
+.cart-count{background:red;color:white;border-radius:50%;padding:2px 7px;font-size:12px;}
+.fade-in{opacity:0; transform:translateY(40px); transition:0.7s;}
+.fade-in.show{opacity:1; transform:translateY(0);}
+.filter-btn{border-radius:30px;border:1px solid #27ae60; background:white;color:#27ae60;margin:5px;}
+.filter-btn.active,.filter-btn:hover{background:#27ae60;color:white;}
+.modal-img{width:100%;height:250px;object-fit:cover;border-radius:15px;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+<a class="navbar-brand">🌿 STAR BRAND</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" href="#query">Query</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+<li class="nav-item">
+<a class="nav-link"><i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="cart-count">0</span></a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+<div class="container">
+<h1>Star Organic Farm</h1>
+<p>Since 1988 – Organic Products Worldwide</p>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="py-5">
+<div class="container">
+<h2 class="text-center section-title">Our Product Range</h2>
+
+<!-- Search -->
+<div class="text-center mb-3">
+<input type="text" id="searchInput" class="form-control" style="max-width:400px;margin:auto;" placeholder="Search products...">
+</div>
+
+<!-- Filters -->
+<div class="text-center mb-4">
+<button class="filter-btn active" onclick="filterProducts('all',event)">All</button>
+<button class="filter-btn" onclick="filterProducts('cereals',event)">Cereals</button>
+<button class="filter-btn" onclick="filterProducts('pulses',event)">Pulses</button>
+<button class="filter-btn" onclick="filterProducts('spices',event)">Spices</button>
+<button class="filter-btn" onclick="filterProducts('oils',event)">Oils</button>
+<button class="filter-btn" onclick="filterProducts('rice',event)">Rice</button>
+<button class="filter-btn" onclick="filterProducts('wheat',event)">Wheat</button>
+<button class="filter-btn" onclick="filterProducts('fruit',event)">Fruit</button>
+<button class="filter-btn" onclick="filterProducts('agro',event)">Agro</button>
+</div>
+
+<div class="row g-4" id="productContainer"></div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="py-5 bg-light">
+<div class="container text-center">
+<h2 class="text-success mb-4">Showcase Gallery</h2>
+<div class="row g-4">
+<div class="col-md-4"><img loading="lazy" class="img-fluid rounded" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854" alt="Organic Farm"></div>
+<div class="col-md-4"><img loading="lazy" class="img-fluid rounded" src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf" alt="Processing"></div>
+<div class="col-md-4"><img loading="lazy" class="img-fluid rounded" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef" alt="Harvest"></div>
+</div>
+</div>
+</section>
+
+<!-- QUERY -->
+<section id="query" class="py-5">
+<div class="container">
+<h2 class="text-success text-center mb-3">Product Enquiry</h2>
+<form class="col-md-6 mx-auto">
+<input class="form-control mb-3" placeholder="Name" required>
+<input class="form-control mb-3" placeholder="Email" required>
+<textarea class="form-control mb-3" placeholder="Query" required></textarea>
+<button class="btn btn-custom w-100">Submit</button>
+</form>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-5 bg-light text-center">
+<h2 class="text-success">Contact Us</h2>
+<p><i class="fas fa-map-marker-alt"></i> Green City</p>
+<p><i class="fas fa-phone"></i> +92 300 1234567</p>
+<p><i class="fas fa-envelope"></i> info@starorganic.com</p>
+</section>
+
+<footer class="text-center p-3">© 2026 Star Organic Farm</footer>
+
+<!-- MODAL -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" class="modal-img mb-3">
+        <p id="modalDesc"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-custom" onclick="addCartModal()">Add to Cart</button>
+        <button class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let cart=[];
+let modalCurrentItem="";
+
+/* Category products */
+const categoryImages={
+cereals:["https://images.unsplash.com/photo-1586201375761-83865001e17c","https://images.unsplash.com/photo-1603048297172-c92544798d5a"],
+pulses:["https://images.unsplash.com/photo-1592928302636-c83cf1c3f97e","https://images.unsplash.com/photo-1604908554266-7c66f7a7a36b"],
+spices:["https://images.unsplash.com/photo-1615485290382-441e4d049cb5","https://images.unsplash.com/photo-1596040033229-a9821ebd058d"],
+oils:["https://images.unsplash.com/photo-1615484477778-ca3b77940c25"],
+rice:["https://images.unsplash.com/photo-1604908554266-7c66f7a7a36b"],
+wheat:["https://images.unsplash.com/photo-1592921870789-04563d55041c"],
+fruit:["https://images.unsplash.com/photo-1574226516831-e1dff420e43e"],
+agro:["https://images.unsplash.com/photo-1599058917212-d750089bc07e"]
+};
+
+const container=document.getElementById("productContainer");
+
+/* Generate 12 cards per category */
+Object.keys(categoryImages).forEach(cat=>{
+  for(let i=1;i<=12;i++){
+    let imgs=categoryImages[cat];
+    let img=imgs[i%imgs.length];
+    container.innerHTML+=`
+    <div class="col-md-4 product ${cat} fade-in">
+      <div class="product-card">
+        <img loading="lazy" src="${img}" alt="${cat} Product ${i}">
+        <div class="p-3 text-center">
+          <h5>${cat.toUpperCase()} ${i}</h5>
+          <p class="small">Fresh organic ${cat}</p>
+          <button class="btn btn-sm btn-custom mb-1" onclick="addCart('${cat} ${i}')">Add to Cart</button>
+          <button class="btn btn-sm btn-danger mb-1" onclick="removeCart('${cat} ${i}')">Remove</button>
+          <button class="btn btn-sm btn-outline-primary" onclick="showModal('${cat} ${i}','Fresh organic ${cat}','${img}')">View Details</button>
+          <a href="#query" class="btn btn-sm btn-outline-success mt-2">Enquiry</a>
+        </div>
+      </div>
+    </div>`;
+  }
+});
+
+/* FILTER */
+function filterProducts(category,event){
+  const cards=document.querySelectorAll(".product");
+  document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.remove("active"));
+  event.target.classList.add("active");
+  cards.forEach(card=>{
+    card.style.display=(category==="all"||card.classList.contains(category))?"block":"none";
+  });
+}
+
+/* SEARCH */
+document.getElementById("searchInput").addEventListener("keyup",function(){
+  const value=this.value.toLowerCase();
+  document.querySelectorAll(".product").forEach(card=>{
+    card.style.display=card.innerText.toLowerCase().includes(value)? "block" : "none";
+  });
+});
+
+/* CART */
+function addCart(item){cart.push(item); updateCart(); alert(item+" added to cart");}
+function removeCart(item){const index=cart.indexOf(item); if(index>-1){cart.splice(index,1); updateCart(); alert(item+" removed from cart");}}
+function updateCart(){document.getElementById("cartCount").innerText=cart.length;}
+function addCartModal(){addCart(modalCurrentItem); bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();}
+
+/* MODAL */
+function showModal(title,desc,img){
+  modalCurrentItem=title;
+  document.getElementById('modalTitle').innerText=title;
+  document.getElementById('modalDesc').innerText=desc;
+  document.getElementById('modalImg').src=img;
+  new bootstrap.Modal(document.getElementById('productModal')).show();
+}
+
+/* Fade-in animation */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting) entry.target.classList.add("show");});
+});
+document.querySelectorAll(".fade-in").forEach(el=>observer.observe(el));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

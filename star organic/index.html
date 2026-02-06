@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Organic</title>
+ 
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        
+        :root {
+            
+            --primary-color: #1e3a2f; 
+            --secondary-color: #d35400; 
+            --accent-color: #f39c12; 
+            --light-bg: #fdfbf7; 
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        a { 
+            text-decoration: none;
+             color: inherit;
+              transition: var(--transition); 
+            }
+
+        ul {
+             list-style: none;
+             }
+
+        img {
+             max-width: 100%; 
+             display: block;
+              border-radius: var(--radius);
+             }
+
+      
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 80px 0; }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+       
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { 
+            color: var(--accent-color);
+             font-size: 1.6rem;
+             }
+
+        .nav-links { 
+            display: flex; 
+            gap: 30px;
+         }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after { 
+            width: 100%;
+         }
+        .nav-links a:hover {
+             color: var(--secondary-color);
+             }
+
+        .mobile-menu-btn {
+             display: none; 
+             font-size: 1.5rem; 
+             color: var(--primary-color);
+              cursor: pointer;
+             }
+
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+            margin-top: 0; 
+        }
+
+        
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active { 
+            opacity: 1;
+         }
+        
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(30, 58, 47, 0.7), rgba(30, 58, 47, 0.5));
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text h3 {
+             font-size: 2rem;
+              margin-bottom: 20px;
+             }
+        .about-text p {
+             margin-bottom: 15px;
+              color: var(--text-light);
+               text-align: justify;
+             }
+
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .product-thumb {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-thumb img {
+             transform: scale(1.1);
+             }
+
+        .product-details { 
+            padding: 20px; 
+            flex-grow: 1; 
+            display: flex;
+             flex-direction: column;
+              justify-content: space-between; 
+            }
+        
+        .product-cat {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .product-title { 
+            font-size: 1.2rem;
+             margin-bottom: 10px;
+              font-weight: 600;
+               color: var(--primary-color);
+             }
+        .product-desc {
+             font-size: 0.9rem; 
+             color: var(--text-light); 
+             margin-bottom: 15px;
+              line-height: 1.5;
+             }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .enq-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .enq-btn:hover { 
+            background: var(--primary-color);
+             color: var(--white);
+             }
+
+        
+        .showcase-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: var(--radius);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(30, 58, 47, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay h4 {
+             color: var(--white); 
+             font-size: 1.2rem;
+              transform: translateY(20px); 
+              transition: 0.3s; 
+            }
+
+        .gallery-item:hover img {
+             transform: scale(1.1);
+             }
+        .gallery-item:hover .gallery-overlay {
+             opacity: 1;
+             }
+        .gallery-item:hover .gallery-overlay h4 { 
+            transform: translateY(0);
+         }
+
+        
+        .contact-section {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .contact-info {
+            background: #162420;
+            padding: 40px;
+            color: var(--white);
+        }
+
+        .contact-info h3 { 
+            color: var(--accent-color);
+            margin-bottom: 20px; 
+            font-family: 'Playfair Display', serif; }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-row i { 
+            color: var(--secondary-color);
+             font-size: 1.2rem; 
+            }
+
+        .contact-form {
+             padding: 40px;
+              color: var(--text-dark);
+             }
+
+        .form-group {
+             margin-bottom: 20px; 
+            }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(30, 58, 47, 0.1);
+        }
+
+       
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 { 
+            color: var(--white);
+             margin-bottom: 20px;
+              font-family: 'Poppins', sans-serif;
+             }
+        
+        .footer-links li {
+             margin-bottom: 10px;
+             }
+        .footer-links a:hover { 
+            color: var(--accent-color);
+             padding-left: 5px;
+             }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 35px; height: 35px;
+            background: #333;
+            color: var(--white);
+            border-radius: 50%;
+            align-items: center; justify-content: center;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+             background: var(--secondary-color);
+            
+            }
+
+       
+        @keyframes fadeInUp {
+            from {
+                 opacity: 0;
+                  transform: translateY(30px);
+                 }
+            to {
+                 opacity: 1; 
+                transform: translateY(0);
+             }
+        }
+
+       
+        @media (max-width: 991px) {
+            .hero-content h1 {
+                 font-size: 2.8rem;
+                 }
+            .about-grid {
+                 grid-template-columns: 1fr;
+                 }
+            .contact-wrapper { 
+                grid-template-columns: 1fr;
+             }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                 display: block;
+                 }
+            
+            .nav-links {
+                position: absolute;
+                top: 70px; left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                 transform: translateY(0);
+                 }
+            
+            .hero-content h1 {
+                 font-size: 2.2rem;
+                 }
+            .section-title h2 {
+                 font-size: 2rem;
+                 }
+        }
+    </style>
+</head>
+<body>
+
+   
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-leaf"></i> STAR ORGANIC
+            </a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#gallery">Showcase Gallery</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="#query">Query</a></li>
+            </ul>
+        </div>
+    </header>
+
+    
+    <section id="home" class="hero">
+        <div class="hero-slider">
+            
+            <div class="slide active" style="background-image: url('img/back1.jpg');"></div>
+           
+            <div class="slide" style="background-image: url('img/back2.jpg');"></div>
+           
+            <div class="slide" style="background-image: url('img/back3.jpg');"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Pure Organic Products Since 1988</h1>
+            <p>Trusted globally for our premium range of Spices, Pulses, and Agro products. Experience the authentic taste of nature.</p>
+            <a href="#products" class="btn">Explore Products</a>
+            <a href="#contact" class="btn btn-outline" style="margin-left: 10px;">Contact Us</a>
+        </div>
+    </section>
+
+    
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    
+                    <img src="img/pic8.jpg" alt="Organic Farm Field">
+                </div>
+                <div class="about-text">
+                    <h3>Our Legacy & Commitment</h3>
+                    <p><strong>Star Organic Farm</strong> is commenced in the year 1988. The company is involved in trading and manufacturing a wide range of Organic Products and spices to the consumers all around the global market.</p>
+                    <p>Our company has a wide variety of collection of products including Nutritious cereals, Pulses, Spices and Condiments, Cooking Oils, Fruit Pulps, Agro Products, Oils, Wheat and Wheat Flour, Rice and Rice products and so on.</p>
+                    <p>We are committed to delivering the highest quality products, maintaining strict hygiene standards, and ensuring that every grain reaches you in its purest form.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#gallery" class="btn">View Showcase</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="section-padding" style="background-color: #f4f4f4;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Products</h2>
+                <p>Explore our categorized collection of organic and spicy delights.</p>
+            </div>
+
+            <div class="products-grid">
+                
+                
+                <div class="product-card">
+                    <div class="product-thumb">
+                        <img src="img/pic7.jpg" alt="Whole Spices">
+                    </div>
+                    <div class="product-details">
+                        <div>
+                            <div class="product-cat">Spices & Condiments</div>
+                            <div class="product-title">Premium Spices Mix</div>
+                            <p class="product-desc">Rich aroma and authentic taste. Includes Red Chilli, Turmeric, Coriander, and special blends.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="enq-btn" onclick="openQuery('Spices')">Enquiry / Order</button>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="product-card">
+                    <div class="product-thumb">
+                        <img src="" alt="Wheat and Flour">
+                    </div>
+                    <div class="product-details">
+                        <div>
+                            <div class="product-cat">Cereals</div>
+                            <div class="product-title">Wheat & Flour</div>
+                            <p class="product-desc">High-quality wheat grains and fine wheat flour processed with strict hygiene.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="enq-btn" onclick="openQuery('Wheat')">Enquiry / Order</button>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="product-card">
+                    <div class="product-thumb">
+                        <img src="img/pic.jpg" alt="Basmati Rice">
+                    </div>
+                    <div class="product-details">
+                        <div>
+                            <div class="product-cat">Grains</div>
+                            <div class="product-title">Rice & Rice Products</div>
+                            <p class="product-desc">Extra long grain Basmati Rice, Brown Rice, and other premium varieties.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="enq-btn" onclick="openQuery('Rice')">Enquiry / Order</button>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="product-card">
+                    <div class="product-thumb">
+                        <img src="img/pic6.jpg" alt="Organic Pulses">
+                    </div>
+                    <div class="product-details">
+                        <div>
+                            <div class="product-cat">Pulses</div>
+                            <div class="product-title">Organic Pulses</div>
+                            <p class="product-desc">Protein-rich lentils including Toor Dal, Moong, Chana, and more.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="enq-btn" onclick="openQuery('Pulses')">Enquiry / Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="product-card">
+                    <div class="product-thumb">
+                        <img src="img/pic5.jpg" alt="Cooking Oils">
+                    </div>
+                    <div class="product-details">
+                        <div>
+                            <div class="product-cat">Oils</div>
+                            <div class="product-title">Cooking & Fruit Oils</div>
+                            <p class="product-desc">Healthy cooking oils and natural fruit extracts for a nutritious diet.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="enq-btn" onclick="openQuery('Oils')">Enquiry / Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="product-card">
+                    <div class="product-thumb">
+                        <img src="img/pic8.jpg" alt="Fruit Pulps">
+                    </div>
+                    <div class="product-details">
+                        <div>
+                            <div class="product-cat">Agro Products</div>
+                            <div class="product-title">Fruit Pulps</div>
+                            <p class="product-desc">Fresh and pure fruit pulps including Mango, Orange, and Apple concentrates.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="enq-btn" onclick="openQuery('Fruit Pulps')">Enquiry / Order</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="gallery" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Showcase Gallery</h2>
+                <p>A glimpse into our manufacturing process and product quality.</p>
+            </div>
+            <div class="showcase-gallery">
+                <div class="gallery-item">
+                    <img src="img/pic1.jpg" alt="Spice Mix">
+                    <div class="gallery-overlay"><h4>Masala Blends</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/pic2.jpg" alt="Harvest">
+                    <div class="gallery-overlay"><h4>Organic Harvest</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/poc3.jpg" alt="Packing">
+                    <div class="gallery-overlay"><h4>Precision Packing</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/pic4.jpg" alt="Grains">
+                    <div class="gallery-overlay"><h4>Quality Grains</h4></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="section-title" style="color: white;">
+                <h2 style="color: white;">Contact & Query</h2>
+                <p style="color: #ccc;">Have questions? Send us a query or order your favorite products.</p>
+            </div>
+            
+            <div class="contact-wrapper">
+                
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address:</strong><br>
+                            Star Organic Farm HQ,<br>
+                            Main Industrial Area, karachi, Pakistan
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            +92 300 1234567
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email:</strong><br>
+                            info@starbrand.com
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Working Hours:</strong><br>
+                            Mon - Sat: 9:00 AM - 6:00 PM
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div id="query" class="contact-form">
+                    <h3>Send Query / Order</h3>
+                    <form id="mainForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Product Interest</label>
+                            <select id="productSelect" class="form-control">
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Spices">Spices & Condiments</option>
+                                <option value="Wheat">Wheat & Flour</option>
+                                <option value="Rice">Rice Products</option>
+                                <option value="Pulses">Organic Pulses</option>
+                                <option value="Oils">Cooking Oils</option>
+                                <option value="Fruit Pulps">Fruit Pulps</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message / Order Details</label>
+                            <textarea class="form-control" rows="4" required placeholder="Type your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; border: none;">Submit Query</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="margin-bottom: 15px;">
+                        <i class="fas fa-leaf"></i> STAR BRAND
+                    </a>
+                    <p>Delivering the authentic taste of nature to your doorstep since 1988. Quality you can trust.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 20px; border-top: 1px solid #222;">
+                <p>&copy; 2026 Star Organic Farm. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script>
+        
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+       
+        setInterval(nextSlide, 5000);
+
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(li => {
+                li.classList.remove('active');
+                if (li.getAttribute('href').includes(current)) {
+                    li.classList.add('active');
+                }
+            });
+        });
+
+        
+        function openQuery(productName) {
+          
+            document.getElementById('query').scrollIntoView({ behavior: 'smooth' });
+            
+           
+            const select = document.getElementById('productSelect');
+            select.value = productName;
+            
+            
+            select.style.borderColor = '#d35400';
+            setTimeout(() => {
+                select.style.borderColor = '#ddd';
+            }, 1000);
+        }
+
+       
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Message Sent Successfully!";
+            btn.style.backgroundColor = "#27ae60";
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = "";
+                e.target.reset();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
